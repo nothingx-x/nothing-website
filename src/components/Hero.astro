@@ -1,0 +1,31 @@
+---
+import Button from "@/components/ui/Button.tsx";
+---
+
+<section class="section flex-col md:flex-row mt-20">
+    <img class="rounded-xl" src="/character.png" alt={"nothingx-x portrait"} width={600} height={600}/>
+
+    <div class="flex flex-col gap-4 self-center">
+
+        <span class="font-thin text-xl self-center md:mr-40 mb-2" style={{letterSpacing: 10}}>Who Am I?</span>
+
+        <h1 class="text-5xl font-black">
+            Hello It's <span class="text-primary">Nothingx-x</span>
+        </h1>
+        <p class="text-balance text-xl font-medium">
+            I'm Sajjad (also known as Nothing he/him).
+            A self thought programmer with 4 years of experience in game dev and
+            full stack.
+        </p>
+        <div class="flex gap-4 mt-4">
+            <Button className="bg-primary px-8 py-4 rounded-xl text-background text-xl">
+                My Projects
+            </Button>
+            <Button className="border border-primary px-8 py-4 rounded-xl text-primary text-xl">
+                Contact Me
+            </Button>
+        </div>
+
+        <span class="italic font-bold">P.S: Resume is in progress</span>
+    </div>
+</section>

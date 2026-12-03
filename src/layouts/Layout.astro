@@ -1,9 +1,10 @@
 ---
-import "../styles/global.css"
+import "../styles/global.css";
+import Header from "@/components/Header";
 ---
 
 <!doctype html>
-<html lang="fa-IR">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
@@ -13,7 +14,8 @@ import "../styles/global.css"
     <title>Nothing X-X Website</title>
     <meta name="description" content="" />
   </head>
-  <body dir="rtl" class="text-base font-main">
+  <body dir="ltr" class="text-base font-main bg-background text-foreground">
+    <Header client:load pathname={Astro.url.pathname} />
     <main class="max-w-300 mx-auto p-4">
       <slot />
     </main>

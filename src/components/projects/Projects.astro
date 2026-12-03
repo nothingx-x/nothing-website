@@ -1,0 +1,28 @@
+---
+import {type ProjectProps, ProjectStatus} from "./Project";
+import Project from "./Project";
+import ProjectsSlider from "./ProjectsContainer";
+const projects: ProjectProps[] = [
+    {
+        title: "Bedrock Packer",
+        description: "A python scripts for watching resource pack downloading in minecraft windows edition. by using this script you can get server resource packs",
+        url: "https://github.com/nothingx-x/BedrockPacker",
+        status: ProjectStatus.ENDED
+    },
+    {
+        title: "MongoCraft",
+        description: "A Persian MMORPG Minecraft server based on stories written from scratch for high performance and scalability",
+        status: ProjectStatus.ACTIVE
+    }
+]
+---
+
+<section class="section flex-col mt-20 justify-center">
+    <h2 class="text-4xl font-black text-center">My Projects</h2>
+    <ProjectsSlider>
+        {projects.map((value) =>
+                <Project title={value.title} description={value.description}
+                         url={value.url} status={value.status}/>
+        )}
+    </ProjectsSlider>
+</section>

@@ -13,7 +13,7 @@ export default function Button({
   ...rest
 }: ButtonProps) {
   return (
-    <button className={`button button--${variant} ${className ?? ""} ${size}`} {...rest}>
+    <button className={`cursor-pointer ${className ?? ""}`} {...rest}>
       {children}
     </button>
   );

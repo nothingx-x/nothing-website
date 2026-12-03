@@ -1,11 +1,20 @@
 ---
+import Hero from "@/components/Hero.astro";
 import Layout from "@/layouts/Layout.astro";
+import Separator from "@/components/Separator.astro";
+import WhatIBuild from "@/components/WhatIBuild.astro";
+import Skills from "@/components/skills/Skills.astro";
+import Projects from "@/components/projects/Projects.astro";
+import ContactMe from "@/components/ContactMe.astro";
 ---
 
 <Layout>
-    <header>
-        <div>
-
-        </div>
-    </header>
+    <Hero/>
+    <Separator/>
+    <WhatIBuild/>
+    <Skills/>
+    <Separator/>
+    <Projects/>
+    <Separator/>
+    <ContactMe/>
 </Layout>

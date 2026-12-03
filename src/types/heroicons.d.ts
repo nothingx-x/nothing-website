@@ -3,6 +3,18 @@
  * through Preact compat. Re-declare the icons we use with Preact types so
  * JSX and the SVG props stay type-safe without pulling in `@types/react`.
  */
+declare module "@heroicons/react/24/outline" {
+  import type { ComponentType, SVGAttributes } from "preact";
+
+  interface HeroIconProps extends SVGAttributes<SVGSVGElement> {
+    title?: string;
+    titleId?: string;
+  }
+
+  export const Bars3Icon: ComponentType<HeroIconProps>;
+  export const XMarkIcon: ComponentType<HeroIconProps>;
+}
+
 declare module "@heroicons/react/24/solid" {
   import type { ComponentType, SVGAttributes } from "preact";
 

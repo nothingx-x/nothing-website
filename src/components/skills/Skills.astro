@@ -1,0 +1,51 @@
+---
+import type {SkillCardProps} from "@/components/skills/SkillCard.tsx";
+import SkillCard from "./SkillCard";
+const skills: SkillCardProps[] = [
+    {
+        name: "C++",
+        color: "bg-pink-700",
+        textColor: "text-foreground"
+    },
+    {
+        name: "Java",
+        color: "bg-orange-400",
+        textColor: "text-foreground"
+    },
+    {
+        name: "Typescript",
+        color: "bg-blue-600",
+        textColor: "text-foreground"
+    },
+    {
+        name: "Go",
+        color: "bg-sky-600",
+        textColor: "text-foreground"
+    },
+    {
+        name: "Zig",
+        color: "bg-yellow-500",
+        textColor: "text-background"
+    },
+    {
+        name: "Linux",
+        color: "bg-zinc-900",
+        textColor: "text-foreground"
+    },
+    {
+        name: "Git",
+        color: "bg-zinc-900",
+        textColor: "text-foreground"
+    }
+]
+---
+
+<section class="relative left-1/2 w-screen -translate-x-1/2 bg-zinc-800 mt-20 border-foreground/40 border">
+    <h2 class="text-4xl font-black text-center pt-4">Skills</h2>
+    <!-- Inner -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 justify-center items-center bg-zinc-800 px-4 md:px-50 py-8">
+        {skills.map((value, index) =>
+                <SkillCard name={value.name} color={value.color} textColor={value.textColor}/>
+        )}
+    </div>
+</section>
