@@ -1,1 +1,17 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Vazirmatn&display=swap");
 @import "tailwindcss";
+
+@theme {
+    --font-roboto: "Roboto", sans-serif;
+    --font-vazirmatn: "Vazirmatn", sans-serif;
+    --font-main: "Roboto", "Vazirmatn", sans-serif;
+}
+
+/*
+primary color: #eba715
+secondary color: #9e6b25
+background color: #2e2e2e
+text color: rgb(255,255,255,0.7)
+
+*/
