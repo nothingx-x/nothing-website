@@ -31,7 +31,7 @@ export default function Header({pathname}: HeaderProps) {
                 <ul class="gap-30 items-center justify-between hidden md:flex md:text-xl">
                     {links.map((value, index) =>
                         <li>
-                            <a href={value.url}>
+                            <a href={value.url} class="cursor-pointer">
                                 {value.name}
                             </a>
                         </li>

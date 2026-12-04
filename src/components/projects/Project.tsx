@@ -20,8 +20,8 @@ export default function Project(project: ProjectProps) {
                 <h3 class="text-3xl font-bold">{project.title}</h3>
                 <div class="flex gap-2">
                     <span
-                        class={`${getStatusColor(project.status)} px-4 py-2 rounded-xl text-background`}>{project.status}</span>
-                    <span class={`${getRepoTypeColor(repoType)} px-4 py-2 rounded-xl text-background`}>{repoType}</span>
+                        class={`${getStatusColor(project.status)} hover:scale-105 transition-transform duration-200 cursor-help px-4 py-2 rounded-xl text-background`}>{project.status}</span>
+                    <span class={`${getRepoTypeColor(repoType)} hover:scale-105 transition-transform duration-200 cursor-help px-4 py-2 rounded-xl text-background`}>{repoType}</span>
                 </div>
             </div>
             <p class="text-balance text-xl">
