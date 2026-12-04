@@ -1,5 +1,6 @@
 ---
-import Button from "@/components/ui/Button.tsx";
+import { CodeBracketIcon } from "@heroicons/react/24/outline";
+import { PhoneIcon } from "@heroicons/react/24/solid";
 ---
 
 <section class="section flex-col md:flex-row mt-20">
@@ -18,12 +19,16 @@ import Button from "@/components/ui/Button.tsx";
             full stack.
         </p>
         <div class="flex gap-4 mt-4">
-            <Button className="bg-primary px-8 py-4 rounded-xl text-background text-xl">
+            <a href="#projects" class="bg-primary px-8 py-4 rounded-xl text-background text-xl
+            hover:bg-secondary transition-colors duration-300 flex gap-2 items-center">
+                <CodeBracketIcon class="size-6"/>
                 My Projects
-            </Button>
-            <Button className="border border-primary px-8 py-4 rounded-xl text-primary text-xl">
+            </a>
+            <a href="#contact-me" class="border border-primary px-8 py-4 rounded-xl text-primary text-xl
+            hover:bg-primary hover:text-background transition-colors duration-300 flex gap-2 items-center">
+                <PhoneIcon class="size-6"/>
                 Contact Me
-            </Button>
+            </a>
         </div>
 
         <span class="italic font-bold">P.S: Resume is in progress</span>

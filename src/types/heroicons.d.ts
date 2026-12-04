@@ -13,6 +13,7 @@ declare module "@heroicons/react/24/outline" {
 
   export const Bars3Icon: ComponentType<HeroIconProps>;
   export const XMarkIcon: ComponentType<HeroIconProps>;
+  export const CodeBracketIcon: ComponentType<HeroIconProps>;
 }
 
 declare module "@heroicons/react/24/solid" {
@@ -29,4 +30,5 @@ declare module "@heroicons/react/24/solid" {
   export const ShoppingBagIcon: ComponentType<HeroIconProps>;
   export const SpeakerWaveIcon: ComponentType<HeroIconProps>;
   export const SpeakerXMarkIcon: ComponentType<HeroIconProps>;
+  export const PhoneIcon: ComponentType<HeroIconProps>
 }
