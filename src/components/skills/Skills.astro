@@ -45,10 +45,10 @@ const skills: SkillCardProps[] = [
 ]
 ---
 
-<section class="relative left-1/2 w-screen -translate-x-1/2 bg-zinc-800 mt-20 border-foreground/40 border">
+<section class="relative left-1/2 w-screen -translate-x-1/2 bg-[#3b3b3b] mt-20 border-foreground/40 border">
     <h2 class="text-4xl font-black text-center pt-4">Skills</h2>
     <!-- Inner -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 justify-center items-center bg-zinc-800 px-4 md:px-50 py-8">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 justify-center items-center bg-[#3b3b3b] px-4 md:px-50 py-8">
         {skills.map((value, index) =>
                 <SkillCard name={value.name} color={value.color} textColor={value.textColor}/>
         )}

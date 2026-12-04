@@ -15,7 +15,7 @@ export type RepositoryType = "PUBLIC" | "PRIVATE"
 export default function Project(project: ProjectProps) {
     const repoType: RepositoryType = project.url ? "PUBLIC" : "PRIVATE"
     return (
-        <div class="rounded-xl px-4 py-4 flex flex-col gap-2 border border-primary bg-zinc-400">
+        <div class="rounded-xl px-4 py-4 flex flex-col gap-2 border border-primary bg-[#6b6b6b]">
             <div class="flex flex-row gap-2 justify-between items-center">
                 <h3 class="text-3xl font-bold">{project.title}</h3>
                 <div class="flex gap-2">

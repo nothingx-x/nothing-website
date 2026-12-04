@@ -1,0 +1,41 @@
+---
+import Button from "@/components/ui/Button";
+import BlogLayout from "@/layouts/BlogLayout.astro";
+import { ChevronDownIcon } from "@heroicons/react/24/solid";
+import { MagnifyingGlassIcon } from "@heroicons/react/24/solid";
+---
+
+<BlogLayout>
+  <section class="mt-20 h-dvh flex items-center justify-center gap-4" dir="rtl">
+    <h1 class="text-5xl font-black">بلاگ</h1>
+    <div class="relative flex items-center w-1/2">
+      <input
+        type="search"
+        placeholder="جستجو مطالب.."
+        class="w-full border border-primary rounded-md ps-4 pe-12 py-1.5 outline-none
+               [&::-webkit-search-cancel-button]:appearance-none"
+      />
+
+      <Button
+        type="button"
+        aria-label="جستجو"
+        className="absolute inset-e-1 top-1/2 -translate-y-1/2 left-0
+               bg-primary px-2 py-1.5 rounded-md text-background text-xl
+               hover:bg-secondary transition-colors duration-300
+               flex items-center justify-center"
+      >
+        <MagnifyingGlassIcon className="size-6" />
+      </Button>
+    </div>
+    <Button
+      type="button"
+      aria-label="جستجو"
+      className="bg-primary px-2 py-1.5 rounded-md text-background text-xl
+               hover:bg-secondary transition-colors duration-300
+               flex items-center justify-center"
+    >
+      دسته بندی
+      <ChevronDownIcon className="size-6" />
+    </Button>
+  </section>
+</BlogLayout>
