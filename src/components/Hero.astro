@@ -3,34 +3,49 @@ import { CodeBracketIcon } from "@heroicons/react/24/outline";
 import { PhoneIcon } from "@heroicons/react/24/solid";
 ---
 
-<section class="section flex-col md:flex-row mt-20">
-    <img class="rounded-xl" src="/character.png" alt={"nothingx-x portrait"} width={600} height={600}/>
+<section class="section flex-col lg:flex-row mt-40">
+  <img
+    class="rounded-xl"
+    src="/character.png"
+    alt={"nothingx-x portrait"}
+    width={600}
+    height={600}
+  />
 
-    <div class="flex flex-col gap-4 self-center">
+  <div class="flex flex-col gap-4 self-center">
+    <span
+      class="font-thin text-xl self-center md:mr-40 mb-2"
+      style={{ letterSpacing: 10 }}
+    >
+      Who Am I?
+    </span>
 
-        <span class="font-thin text-xl self-center md:mr-40 mb-2" style={{letterSpacing: 10}}>Who Am I?</span>
-
-        <h1 class="text-5xl font-black">
-            Hello It's <span class="text-primary">Nothingx-x</span>
-        </h1>
-        <p class="text-balance text-xl font-medium">
-            I'm Sajjad (also known as Nothing he/him).
-            A self thought programmer with 4 years of experience in game dev and
-            full stack.
-        </p>
-        <div class="flex gap-4 mt-4">
-            <a href="#projects" class="bg-primary px-8 py-4 rounded-xl text-background text-xl
-            hover:bg-secondary transition-colors duration-300 flex gap-2 items-center">
-                <CodeBracketIcon class="size-6"/>
-                My Projects
-            </a>
-            <a href="#contact-me" class="border border-primary px-8 py-4 rounded-xl text-primary text-xl
-            hover:bg-primary hover:text-background transition-colors duration-300 flex gap-2 items-center">
-                <PhoneIcon class="size-6"/>
-                Contact Me
-            </a>
-        </div>
-
-        <span class="italic font-bold">P.S: Resume is in progress</span>
+    <h1 class="text-5xl font-black">
+      Hello It's <span class="text-primary">Nothingx-x</span>
+    </h1>
+    <p class="text-balance text-xl font-medium">
+      I'm Sajjad (also known as Nothing he/him). A self thought programmer with
+      4 years of experience in game dev and full stack.
+    </p>
+    <div class="flex gap-4 mt-4">
+      <a
+        href="#projects"
+        class="bg-primary px-8 py-4 rounded-xl text-background md:text-xl
+            hover:bg-secondary transition-colors duration-300 flex gap-2 items-center"
+      >
+        <CodeBracketIcon class="size-4 md:size-6" />
+        My Projects
+      </a>
+      <a
+        href="#contact-me"
+        class="border border-primary px-8 py-4 rounded-xl text-primary text-xl
+            hover:bg-primary hover:text-background transition-colors duration-300 flex gap-2 items-center"
+      >
+        <PhoneIcon class="size-4 md:size-6" />
+        Contact Me
+      </a>
     </div>
+
+    <span class="italic font-bold">P.S: Resume is in progress</span>
+  </div>
 </section>
