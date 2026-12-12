@@ -1,0 +1,27 @@
+---
+import BlogLayout from "@/layouts/BlogLayout.astro";
+import { CollectionEntry, getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog");
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: post,
+  }));
+}
+export const prerender = true;
+type Props = CollectionEntry<"blog">;
+const post = Astro.props;
+const { title, description, pubDate, content } = post.data;
+const { Content } = await render(post);
+---
+
+<BlogLayout {...post.data}>
+  <article class="flex flex-col gap-4 justify-start items-start mt-40 min-h-screen">
+    <div class="flex gap-4 items-center justify-between w-full">
+      <h1 class="text-3xl">{title}</h1>
+      <time>{(pubDate as Date).toLocaleDateString("fa-IR")}</time>
+    </div>
+    <Content />
+  </article>
+</BlogLayout>

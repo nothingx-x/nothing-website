@@ -7,6 +7,8 @@ import preact from "@astrojs/preact";
 
 import tailwindcss from "@tailwindcss/vite";
 
+import mdx from "@astrojs/mdx";
+
 // https://astro.build/config
 export default defineConfig({
   site: "https://example.com",
@@ -15,7 +17,7 @@ export default defineConfig({
 
   adapter: cloudflare(),
 
-  integrations: [sitemap(), preact({ compat: true })],
+  integrations: [sitemap(), preact({ compat: true }), mdx()],
   vite: {
     css: {
       preprocessorOptions: {

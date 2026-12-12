@@ -5,21 +5,28 @@ import type { BlogPostCardProps } from "@/components/blog/BlogPostCard";
 import BlogLayout from "@/layouts/BlogLayout.astro";
 import { ChevronDownIcon } from "@heroicons/react/24/solid";
 import { MagnifyingGlassIcon } from "@heroicons/react/24/solid";
+import { getCollection } from "astro:content";
 
-const posts: BlogPostCardProps[] = [
-  {
-    title: "چرا Astro را انتخاب کردم",
-    description:
-      "تجربه‌ی من از ساختن یک وب‌سایت شخصی سریع با Astro و جزیره‌های تعاملی.",
-    date: "۱۲ دی ۱۴۰۵",
-  },
-  {
-    title: "شروع کار با Preact",
-    description:
-      "چطور با Preact کامپوننت‌های سبک و سریع بسازیم و آن‌ها را در Astro استفاده کنیم.",
-    date: "۲۸ آذر ۱۴۰۵",
-  },
-];
+// const posts: BlogPostCardProps[] = [
+//   {
+//     title: "چرا Astro را انتخاب کردم",
+//     description:
+//       "تجربه‌ی من از ساختن یک وب‌سایت شخصی سریع با Astro و جزیره‌های تعاملی.",
+//     date: "۱۲ دی ۱۴۰۵",
+//     slug: "why-astro",
+//   },
+//   {
+//     title: "شروع کار با Preact",
+//     description:
+//       "چطور با Preact کامپوننت‌های سبک و سریع بسازیم و آن‌ها را در Astro استفاده کنیم.",
+//     date: "۲۸ آذر ۱۴۰۵",
+//     slug: "getting-started-with-preact",
+//   },
+// ];
+
+const posts = (await getCollection("blog")).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
 ---
 
 <BlogLayout>
@@ -63,9 +70,10 @@ const posts: BlogPostCardProps[] = [
     <section class="grid gap-4">
       {posts.map((post) => (
         <BlogPostCard
-          title={post.title}
-          description={post.description}
-          date={post.date}
+          title={post.data.title}
+          description={post.data.description}
+          date={(post.data.pubDate as Date).toLocaleDateString("fa-IR")}
+          slug={post.id}
         />
       ))}
     </section>
