@@ -1,41 +1,73 @@
 ---
 import Button from "@/components/ui/Button";
+import BlogPostCard from "@/components/blog/BlogPostCard";
+import type { BlogPostCardProps } from "@/components/blog/BlogPostCard";
 import BlogLayout from "@/layouts/BlogLayout.astro";
 import { ChevronDownIcon } from "@heroicons/react/24/solid";
 import { MagnifyingGlassIcon } from "@heroicons/react/24/solid";
+
+const posts: BlogPostCardProps[] = [
+  {
+    title: "چرا Astro را انتخاب کردم",
+    description:
+      "تجربه‌ی من از ساختن یک وب‌سایت شخصی سریع با Astro و جزیره‌های تعاملی.",
+    date: "۱۲ دی ۱۴۰۵",
+  },
+  {
+    title: "شروع کار با Preact",
+    description:
+      "چطور با Preact کامپوننت‌های سبک و سریع بسازیم و آن‌ها را در Astro استفاده کنیم.",
+    date: "۲۸ آذر ۱۴۰۵",
+  },
+];
 ---
 
 <BlogLayout>
-  <section class="mt-20 h-dvh flex items-center justify-center gap-4" dir="rtl">
-    <h1 class="text-5xl font-black">بلاگ</h1>
-    <div class="relative flex items-center w-1/2">
-      <input
-        type="search"
-        placeholder="جستجو مطالب.."
-        class="w-full border border-primary rounded-md ps-4 pe-12 py-1.5 outline-none
-               [&::-webkit-search-cancel-button]:appearance-none"
-      />
+  <div class="flex flex-col gap-4 justify-center items-center h-screen">
+    <section
+      class="mt-20 flex flex-wrap items-center justify-center gap-4"
+      dir="rtl"
+    >
+      <h1 class="text-5xl font-black">بلاگ</h1>
+      <div class="relative flex items-center w-full md:w-1/2">
+        <input
+          type="search"
+          placeholder="جستجو مطالب.."
+          class="w-full border border-primary rounded-md ps-4 pe-12 py-1.5 outline-none
+        [&::-webkit-search-cancel-button]:appearance-none"
+        />
 
+        <Button
+          type="button"
+          aria-label="جستجو"
+          className="absolute inset-e-1 top-1/2 -translate-y-1/2 left-0
+        bg-primary px-2 py-1.5 rounded-md text-background text-xl
+        hover:bg-secondary transition-colors duration-300
+        flex items-center justify-center"
+        >
+          <MagnifyingGlassIcon className="size-6" />
+        </Button>
+      </div>
       <Button
         type="button"
         aria-label="جستجو"
-        className="absolute inset-e-1 top-1/2 -translate-y-1/2 left-0
-               bg-primary px-2 py-1.5 rounded-md text-background text-xl
-               hover:bg-secondary transition-colors duration-300
-               flex items-center justify-center"
+        className="bg-primary px-2 py-1.5 rounded-md text-background text-xl
+    hover:bg-secondary transition-colors duration-300
+    flex items-center justify-center flex-1"
       >
-        <MagnifyingGlassIcon className="size-6" />
+        دسته بندی
+        <ChevronDownIcon className="size-6" />
       </Button>
-    </div>
-    <Button
-      type="button"
-      aria-label="جستجو"
-      className="bg-primary px-2 py-1.5 rounded-md text-background text-xl
-               hover:bg-secondary transition-colors duration-300
-               flex items-center justify-center"
-    >
-      دسته بندی
-      <ChevronDownIcon className="size-6" />
-    </Button>
-  </section>
+    </section>
+
+    <section class="grid gap-4">
+      {posts.map((post) => (
+        <BlogPostCard
+          title={post.title}
+          description={post.description}
+          date={post.date}
+        />
+      ))}
+    </section>
+  </div>
 </BlogLayout>
